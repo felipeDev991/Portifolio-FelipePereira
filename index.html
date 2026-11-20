@@ -1,185 +1,581 @@
-﻿<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Felipe Gabriel | Portfólio</title>
-    <meta name="description" content="Portfólio profissional de Felipe Gabriel, Desenvolvedor Full Stack e Assistente de TI.">
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Grotesk:wght@300;400;500;700&display=swap" rel="stylesheet">
-    <link rel="stylesheet" href="style.css">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="description" content="Felipe Gabriel, desenvolvedor full stack júnior em Uberaba-MG. PHP, MySQL, JavaScript, HTML e CSS.">
+<title>Felipe Gabriel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Chakra+Petch:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=JetBrains+Mono:wght@400;500&display=swap">
+<style>
+/* Layout: fixed WebGL particle field behind a single scrolling column; the particles morph sphere → OCR pages → SLA dial as you scroll. Deliberately single dark theme. */
+:root {
+  --bg: #060a14;
+  --panel: rgba(12, 20, 38, 0.72);
+  --line: rgba(120, 170, 255, 0.16);
+  --fg: #e6edf8;
+  --muted: #8b9ab3;
+  --cyan: #5ee6ff;
+  --amber: #ff9a4d;
+  --ok: #5effa8;
+  --crit: #ff5e7a;
+  --f-display: "Chakra Petch", "Segoe UI", system-ui, sans-serif;
+  --f-body: "IBM Plex Sans", "Segoe UI", system-ui, sans-serif;
+  --f-mono: "JetBrains Mono", ui-monospace, Consolas, monospace;
+  color-scheme: dark;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0;
+  background: var(--bg);
+  background-image: radial-gradient(ellipse at 70% 10%, rgba(94,230,255,0.08), transparent 60%),
+                    radial-gradient(ellipse at 10% 80%, rgba(255,154,77,0.06), transparent 55%);
+  color: var(--fg);
+  font-family: var(--f-body);
+  font-size: 16px;
+  line-height: 1.6;
+  overflow-x: hidden;
+}
+#scene { position: fixed; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; display: block; }
+.wrap {
+  position: relative; z-index: 1;
+  max-width: 1120px; margin: 0 auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+body::before { content: ""; position: fixed; inset: 0 0 auto; height: env(safe-area-inset-top, 0px); z-index: 10; background: var(--bg); }
+
+/* nav */
+nav {
+  position: sticky; top: env(safe-area-inset-top, 0px); z-index: 5;
+  display: flex; justify-content: space-between; align-items: center; gap: 16px;
+  padding-block: 18px;
+  font-family: var(--f-mono); font-size: 13px;
+  background: linear-gradient(var(--bg) 55%, rgba(6,10,20,0));
+}
+nav .logo { font-family: var(--f-display); font-weight: 700; letter-spacing: 0.08em; font-size: 15px; }
+nav .logo span { color: var(--cyan); }
+nav ul { display: flex; gap: 20px; list-style: none; margin: 0; padding: 0; }
+nav a { color: var(--muted); text-decoration: none; }
+nav a:hover, nav a:focus-visible { color: var(--cyan); }
+a:focus-visible, button:focus-visible { outline: 2px solid var(--cyan); outline-offset: 3px; border-radius: 4px; }
+
+/* hero */
+.hero { padding-block: 96px 120px; display: grid; gap: 28px; }
+.tag {
+  font-family: var(--f-mono); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase;
+  color: var(--cyan); display: inline-flex; align-items: center; gap: 10px;
+}
+.tag::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ok); box-shadow: 0 0 12px var(--ok); animation: pulse 2s infinite; }
+@keyframes pulse { 50% { opacity: 0.35; } }
+h1 {
+  font-family: var(--f-display); font-weight: 700; margin: 0;
+  font-size: clamp(48px, 10vw, 128px); line-height: 0.92; letter-spacing: -0.02em;
+  text-wrap: balance; text-transform: uppercase;
+}
+h1 .outline { color: transparent; -webkit-text-stroke: 1.5px var(--cyan); }
+.hero p.lead { max-width: 58ch; font-size: clamp(17px, 2vw, 20px); color: var(--muted); margin: 0; }
+.hero p.lead strong { color: var(--fg); font-weight: 600; }
+.cta { display: flex; flex-wrap: wrap; gap: 14px; }
+.btn {
+  font-family: var(--f-mono); font-size: 14px; text-decoration: none;
+  padding: 13px 22px; border-radius: 6px; border: 1px solid var(--cyan);
+  color: var(--bg); background: var(--cyan); transition: transform .2s, box-shadow .2s;
+}
+.btn:hover { transform: translateY(-2px); box-shadow: 0 8px 30px rgba(94,230,255,0.35); }
+.btn.ghost { background: transparent; color: var(--cyan); }
+.readout { display: flex; flex-wrap: wrap; gap: 28px; font-family: var(--f-mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.readout b { display: block; color: var(--fg); font-size: 15px; font-weight: 500; letter-spacing: 0; text-transform: none; }
+
+/* sections */
+section { padding-block: 80px; }
+.sec-head { display: grid; gap: 10px; margin-bottom: 40px; }
+.sec-head .tag::before { display: none; }
+h2 { font-family: var(--f-display); font-weight: 600; font-size: clamp(32px, 5vw, 56px); line-height: 1; margin: 0; text-wrap: balance; }
+h3 { font-family: var(--f-display); font-weight: 600; font-size: 22px; margin: 0; }
+.panel {
+  background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+  backdrop-filter: blur(14px); -webkit-backdrop-filter: blur(14px);
+}
+
+.about { display: grid; grid-template-columns: 1.3fr 1fr; gap: 24px; }
+.about > * { min-width: 0; }
+.about .panel { padding: 32px; }
+.about p { margin: 0 0 14px; max-width: 62ch; }
+.about p:last-child { margin: 0; }
+.code { font-family: var(--f-mono); font-size: 13px; line-height: 1.9; color: var(--muted); overflow-x: auto; white-space: pre; }
+.code .k { color: var(--amber); } .code .s { color: var(--ok); } .code .v { color: var(--cyan); }
+
+/* project */
+.project-intro { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; align-items: start; margin-bottom: 24px; }
+.project-intro > * { min-width: 0; }
+.project-intro p { color: var(--muted); margin: 0; max-width: 60ch; }
+
+.tickets { padding: 22px; }
+.tickets-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-family: var(--f-mono); font-size: 12px; color: var(--muted); text-transform: uppercase; letter-spacing: 0.1em; }
+.tickets-head em { font-style: normal; color: var(--amber); border: 1px solid rgba(255,154,77,0.4); padding: 2px 8px; border-radius: 99px; text-transform: none; letter-spacing: 0; }
+.ticket { display: grid; grid-template-columns: auto 1fr auto; gap: 6px 14px; padding: 12px 0; border-top: 1px solid var(--line); align-items: center; }
+.ticket .id { font-family: var(--f-mono); font-size: 12px; color: var(--cyan); }
+.ticket .t { font-size: 14px; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ticket .left { font-family: var(--f-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
+.ticket .bar { grid-column: 1 / -1; height: 4px; background: rgba(255,255,255,0.06); border-radius: 4px; overflow: hidden; }
+.ticket .bar i { display: block; height: 100%; border-radius: 4px; transition: width 1s linear; }
+.s-ok { color: var(--ok); } .s-warn { color: var(--amber); } .s-crit { color: var(--crit); }
+.b-ok { background: var(--ok); } .b-warn { background: var(--amber); } .b-crit { background: var(--crit); }
+
+.modules { display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px; }
+.mod { padding: 24px; display: grid; gap: 12px; align-content: start; transition: border-color .25s, transform .25s; }
+.mod:hover { border-color: rgba(94,230,255,0.5); transform: translateY(-4px); }
+.mod .ico { width: 40px; height: 40px; border-radius: 10px; display: grid; place-items: center; background: rgba(94,230,255,0.1); color: var(--cyan); }
+.mod p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.mod .meta { font-family: var(--f-mono); font-size: 11.5px; color: var(--amber); letter-spacing: 0.05em; }
+
+/* OCR pipeline */
+.ocr { margin-top: 24px; padding: 32px; display: grid; gap: 28px; }
+.ocr-top { display: grid; grid-template-columns: 1fr 1.4fr; gap: 24px; align-items: center; }
+.ocr-top > * { min-width: 0; }
+.ocr-top p { color: var(--muted); margin: 10px 0 0; max-width: 56ch; }
+.pipe { display: grid; grid-template-columns: repeat(4, 1fr); gap: 18px; }
+.step { position: relative; padding: 16px 14px; border: 1px dashed var(--line); border-radius: 10px; font-size: 13.5px; display: grid; gap: 6px; }
+.step b { font-family: var(--f-mono); font-size: 11px; color: var(--cyan); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; }
+.step:not(:last-child)::after { content: "→"; position: absolute; right: -9px; top: 50%; transform: translate(50%, -50%); color: var(--amber); font-family: var(--f-mono); }
+.chunks { display: flex; flex-wrap: wrap; gap: 8px; font-family: var(--f-mono); font-size: 12px; }
+.chunk { padding: 6px 10px; border-radius: 6px; border: 1px solid rgba(94,230,255,0.3); background: rgba(94,230,255,0.06); color: var(--fg); animation: glow 4s infinite; }
+.chunk:nth-child(2n) { animation-delay: .6s; } .chunk:nth-child(3n) { animation-delay: 1.2s; }
+.chunk span { color: var(--muted); }
+@keyframes glow { 50% { border-color: rgba(255,154,77,0.6); background: rgba(255,154,77,0.08); } }
+
+/* chips */
+.chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.chips span { font-family: var(--f-mono); font-size: 11px; color: var(--fg); padding: 3px 8px; border-radius: 5px; border: 1px solid var(--line); background: rgba(255,255,255,0.03); }
+
+/* timeline */
+.journey { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: start; }
+.journey > * { min-width: 0; }
+.timeline { padding: 28px; display: grid; gap: 0; }
+.job { display: grid; grid-template-columns: 14px 1fr; gap: 0 16px; padding-bottom: 26px; }
+.job:last-child { padding-bottom: 0; }
+.job .dot { position: relative; }
+.job .dot::before { content: ""; position: absolute; top: 7px; left: 2px; width: 10px; height: 10px; border-radius: 50%; border: 2px solid var(--muted); background: var(--bg); }
+.job .dot::after { content: ""; position: absolute; top: 21px; bottom: -26px; left: 6px; width: 2px; background: var(--line); }
+.job:last-child .dot::after { display: none; }
+.job.now .dot::before { border-color: var(--cyan); background: var(--cyan); box-shadow: 0 0 12px var(--cyan); }
+.job .when { font-family: var(--f-mono); font-size: 12px; color: var(--muted); }
+.job.now .when { color: var(--cyan); }
+.job h3 { font-size: 19px; }
+.job .role { color: var(--amber); font-size: 14px; font-weight: 500; }
+.job p { margin: 6px 0 0; color: var(--muted); font-size: 14.5px; max-width: 60ch; }
+.edu { padding: 28px; display: grid; gap: 18px; }
+.edu h3 { font-size: 19px; }
+.edu .big { font-family: var(--f-display); font-size: 40px; font-weight: 700; color: var(--cyan); line-height: 1; }
+.edu p { margin: 0; color: var(--muted); font-size: 14.5px; }
+.course { display: grid; grid-template-columns: 1fr auto; gap: 2px 12px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 14px; }
+.course .h { font-family: var(--f-mono); font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.course .st { grid-column: 1 / -1; font-family: var(--f-mono); font-size: 11px; }
+
+/* stack */
+.stack { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.skill { padding: 24px; display: grid; gap: 8px; align-content: start; }
+.skill .name { font-family: var(--f-display); font-size: 28px; font-weight: 700; }
+.skill .use { color: var(--muted); font-size: 14px; }
+.skill .ext { font-family: var(--f-mono); font-size: 12px; color: var(--cyan); }
+
+/* contact */
+.contact { padding: 48px 32px; display: grid; gap: 20px; }
+.contact h2 { font-size: clamp(36px, 6vw, 72px); }
+.contact h2 span { color: var(--cyan); }
+.links { display: flex; flex-wrap: wrap; gap: 12px; }
+footer { padding-block: 32px 48px; font-family: var(--f-mono); font-size: 12px; color: var(--muted); display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+
+@media (max-width: 900px) {
+  .modules, .stack { grid-template-columns: repeat(2, 1fr); }
+  .about, .project-intro, .ocr-top, .journey { grid-template-columns: 1fr; }
+}
+@media (max-width: 560px) {
+  nav ul { display: none; }
+  .hero { padding-block: 56px 72px; }
+  .modules, .stack { grid-template-columns: 1fr; }
+  .pipe { grid-template-columns: 1fr 1fr; gap: 18px 22px; }
+  .step:nth-child(2)::after { display: none; }
+  .about .panel, .ocr, .contact, .timeline, .edu { padding: 22px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; }
+  html { scroll-behavior: auto; }
+}
+</style>
 </head>
 <body>
-    <div class="bg-shapes" aria-hidden="true">
-        <span></span>
-        <span></span>
-        <span></span>
+
+<canvas id="scene" aria-hidden="true"></canvas>
+
+<div class="wrap">
+  <nav>
+    <div class="logo">FELIPE<span>.</span>GABRIEL</div>
+    <ul>
+      <li><a href="#sobre">sobre</a></li>
+      <li><a href="#projeto">projeto</a></li>
+      <li><a href="#stack">stack</a></li>
+      <li><a href="#trajetoria">trajetória</a></li>
+      <li><a href="#contato">contato</a></li>
+    </ul>
+  </nav>
+
+  <header class="hero">
+    <div class="tag">Disponível para novos projetos</div>
+    <h1>Felipe<br><span class="outline">Gabriel</span></h1>
+    <p class="lead">Desenvolvedor <strong>Full Stack Júnior</strong> em Uberaba-MG. Construo sistemas web que organizam o dia a dia de uma empresa: chamados, patrimônio, prazos de SLA e leitura automática de documentos com OCR.</p>
+    <div class="cta">
+      <a class="btn" href="#projeto">Ver projeto</a>
+      <a class="btn ghost" href="#contato">Falar comigo</a>
+    </div>
+    <div class="readout">
+      <div>Cargo<b>Full Stack Jr.</b></div>
+      <div>Stack<b>PHP · MySQL · JS · HTML · CSS</b></div>
+      <div>Formação<b>Sistemas de Informação · Uniube</b></div>
+      <div>Destaque<b>Portal de Chamados + OCR</b></div>
+    </div>
+  </header>
+
+  <section id="sobre">
+    <div class="sec-head">
+      <div class="tag">Sobre</div>
+      <h2>Do problema ao sistema em produção</h2>
+    </div>
+    <div class="about">
+      <div class="panel">
+        <p>Sou o Felipe, tenho 21 anos e moro em Uberaba-MG. Sou desenvolvedor full stack júnior e curso o 4º período de Sistemas de Informação na Uniube. Trabalho no back-end com PHP e MySQL e na interface com HTML, CSS e JavaScript, cuidando da tela, da regra de negócio e dos dados.</p>
+        <p>Antes de programar, passei pelo suporte técnico e pela infraestrutura de TI. Atendi chamados N1 e N2 e conheço a rotina de quem abre e de quem resolve um chamado. Foi essa experiência que guiou o meu projeto mais recente: um portal de chamados com controle patrimonial, SLA e vistorias de segurança.</p>
+        <p>Também integrei OCR ao portal: os documentos são lidos, quebrados em partes menores (chunks) e ficam prontos para consulta.</p>
+      </div>
+      <div class="panel" style="padding: 28px;">
+        <div class="code"><span class="k">&lt;?php</span>
+<span class="v">$dev</span> = [
+  <span class="s">'nome'</span>  =&gt; <span class="s">'Felipe Gabriel'</span>,
+  <span class="s">'cargo'</span> =&gt; <span class="s">'Full Stack Jr.'</span>,
+  <span class="s">'local'</span> =&gt; <span class="s">'Uberaba-MG'</span>,
+  <span class="s">'curso'</span> =&gt; <span class="s">'SI · Uniube · 4º per.'</span>,
+  <span class="s">'stack'</span> =&gt; [<span class="s">'PHP'</span>, <span class="s">'MySQL'</span>, <span class="s">'JS'</span>,
+              <span class="s">'HTML'</span>, <span class="s">'CSS'</span>],
+  <span class="s">'foco'</span>  =&gt; <span class="s">'sistemas internos'</span>,
+];
+
+<span class="k">echo</span> <span class="s">"Pronto para o próximo projeto."</span>;</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="projeto">
+    <div class="sec-head">
+      <div class="tag">Projeto em destaque</div>
+      <h2>Portal de Chamados</h2>
     </div>
 
-    <header class="site-header">
-        <a href="#inicio" class="brand">Felipe Gabriel</a>
-        <nav aria-label="Navegação principal">
-            <ul class="header-lista">
-                <li><a href="#habilidades">Habilidades</a></li>
-                <li><a href="#experiencias">Experiências</a></li>
-                <li><a href="#formacao">Formação</a></li>
-            </ul>
-        </nav>
-    </header>
+    <div class="project-intro">
+      <p>Um sistema web que centraliza o atendimento interno. Cada solicitação vira um chamado com prioridade, responsável e prazo. O mesmo portal controla os bens da empresa, acompanha o cumprimento do SLA, registra vistorias de segurança e lê documentos automaticamente com OCR.</p>
+      <div class="panel tickets" aria-label="Exemplo de fila de chamados com prazo de SLA">
+        <div class="tickets-head">Fila de atendimento <em>dados de exemplo</em></div>
+        <div id="ticketList"></div>
+      </div>
+    </div>
 
-    <main>
-        <section class="hero" id="inicio">
-            <div class="hero-texto">
-                <p class="eyebrow">Portfólio profissional</p>
-                <h1>Desenvolvedor Full Stack<br><span>com base sólida em TI corporativa</span></h1>
-                <p class="hero-descricao">Olá, eu sou <strong>Felipe Gabriel</strong>. Tenho 21 anos, moro em Uberaba-MG, e curso o 4º período de Sistemas de Informação na Uniube. Atuo com suporte, infraestrutura e também no desenvolvimento de soluções web.</p>
-                <div class="social-links">
-                    <a href="https://www.linkedin.com/in/felipe-gabriel-005b27161/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-                    <a href="https://github.com/felipeDev991" target="_blank" rel="noopener noreferrer">GitHub</a>
-                    <a href="Curriculo_Felipe Pereira Atualizado.pdf" download="Curriculo-Felipe-Pereira-2026">Baixar currículo</a>
-                </div>
-            </div>
-            <aside class="hero-card" aria-label="Resumo profissional">
-                <h2>Resumo rápido</h2>
-                <ul>
-                    <li>Assistente de TI na Construtora Italiana</li>
-                    <li>Experiência com N1/N2, hardware, software e redes</li>
-                    <li>Foco em evolução constante como dev e profissional de suporte</li>
-                </ul>
-            </aside>
-        </section>
+    <div class="modules">
+      <article class="panel mod">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 5h16v10H8l-4 4z"/></svg></div>
+        <h3>Chamados</h3>
+        <p>Abertura, triagem, atribuição e histórico de cada solicitação, do registro ao encerramento.</p>
+        <div class="meta">abrir → atender → fechar</div>
+      </article>
+      <article class="panel mod">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 7l9-4 9 4v10l-9 4-9-4z"/><path d="M3 7l9 4 9-4M12 11v10"/></svg></div>
+        <h3>Controle patrimonial</h3>
+        <p>Cadastro dos bens com número de patrimônio, localização e vínculo com os chamados de cada equipamento.</p>
+        <div class="meta">nº patrimônio · local · status</div>
+      </article>
+      <article class="panel mod">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg></div>
+        <h3>Controle de SLA</h3>
+        <p>Prazo de atendimento por prioridade, com alerta visual quando o chamado se aproxima do limite.</p>
+        <div class="meta">no prazo · em risco · estourado</div>
+      </article>
+      <article class="panel mod">
+        <div class="ico"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2l8 4v6c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/></svg></div>
+        <h3>Vistorias de segurança</h3>
+        <p>Checklists de inspeção registrados no sistema, com histórico por local e pendências rastreáveis.</p>
+        <div class="meta">checklist · local · pendências</div>
+      </article>
+    </div>
 
-        <section class="secao" id="habilidades">
-            <div class="secao-header">
-                <p>Competências</p>
-                <h2>Habilidades técnicas</h2>
-            </div>
-            <div class="skills-grid">
-                <article class="skill-card html">
-                    <h3>HTML</h3>
-                    <ul>
-                        <li>Estruturação de páginas web</li>
-                        <li>HTML5 semântico</li>
-                        <li>Criação de formulários</li>
-                        <li>Responsividade</li>
-                        <li>SEO básico</li>
-                        <li>Acessibilidade web</li>
-                        <li>Integração com CSS e JavaScript</li>
-                        <li>Organização e manutenção de código</li>
-                    </ul>
-                </article>
-                <article class="skill-card css">
-                    <h3>CSS</h3>
-                    <ul>
-                        <li>Estilização de páginas web</li>
-                        <li>CSS3</li>
-                        <li>Flexbox</li>
-                        <li>CSS Grid</li>
-                        <li>Design responsivo</li>
-                        <li>Animações e transições</li>
-                        <li>Layouts adaptáveis</li>
-                        <li>Reutilização de estilos</li>
-                    </ul>
-                </article>
-                <article class="skill-card js">
-                    <h3>JavaScript</h3>
-                    <ul>
-                        <li>Lógica de programação</li>
-                        <li>Manipulação do DOM</li>
-                        <li>JavaScript ES6+</li>
-                        <li>Consumo de APIs</li>
-                        <li>Async/Await</li>
-                        <li>Eventos e interatividade</li>
-                        <li>Validação de formulários</li>
-                        <li>Interfaces dinâmicas</li>
-                    </ul>
-                </article>
-                <article class="skill-card php">
-                    <h3>PHP</h3>
-                    <ul>
-                        <li>Desenvolvimento back-end</li>
-                        <li>PHP moderno</li>
-                        <li>Processamento de formulários</li>
-                        <li>Conexão com banco de dados</li>
-                        <li>MySQL</li>
-                        <li>Sessões e autenticação</li>
-                        <li>Manipulação de dados</li>
-                        <li>Sistemas web dinâmicos</li>
-                    </ul>
-                </article>
-            </div>
-        </section>
+    <div class="panel ocr">
+      <div class="ocr-top">
+        <div>
+          <div class="tag" style="color: var(--amber);">Leitura de documentos</div>
+          <h3 style="font-size: 30px; margin-top: 8px;">OCR com quebra em chunks</h3>
+          <p>O documento digitalizado passa pelo OCR, o texto extraído é dividido em blocos menores e cada bloco fica disponível para leitura e consulta dentro do portal.</p>
+        </div>
+        <div class="pipe">
+          <div class="step"><b>Entrada</b>Documento digitalizado</div>
+          <div class="step"><b>OCR</b>Extração do texto</div>
+          <div class="step"><b>Chunks</b>Divisão em blocos</div>
+          <div class="step"><b>Leitura</b>Conteúdo consultável</div>
+        </div>
+      </div>
+      <div class="chunks" aria-label="Exemplo de chunks gerados">
+        <div class="chunk"><span>#01</span> Termo de responsabilidade…</div>
+        <div class="chunk"><span>#02</span> Equipamento: notebook, patrimônio 004…</div>
+        <div class="chunk"><span>#03</span> Local de uso: setor administrativo…</div>
+        <div class="chunk"><span>#04</span> Data da entrega…</div>
+        <div class="chunk"><span>#05</span> Assinatura do responsável…</div>
+      </div>
+    </div>
+  </section>
 
-        <section class="secao" id="experiencias">
-            <div class="secao-header">
-                <p>Trajetória</p>
-                <h2>Experiências profissionais</h2>
-            </div>
+  <section id="stack">
+    <div class="sec-head">
+      <div class="tag">Stack</div>
+      <h2>Ferramentas do dia a dia</h2>
+    </div>
+    <div class="stack">
+      <div class="panel skill"><div class="ext">.php</div><div class="name">PHP</div><div class="use">Back-end, regras de negócio e sistemas web dinâmicos.</div>
+        <div class="chips"><span>Formulários</span><span>Sessões e autenticação</span><span>Manipulação de dados</span></div></div>
+      <div class="panel skill"><div class="ext">.sql</div><div class="name">MySQL</div><div class="use">Modelagem e consultas do banco que guarda chamados, bens e vistorias.</div>
+        <div class="chips"><span>Conexão com PHP</span><span>Consultas</span><span>Persistência</span></div></div>
+      <div class="panel skill"><div class="ext">.js</div><div class="name">JavaScript</div><div class="use">Interatividade, validações e comunicação com o servidor.</div>
+        <div class="chips"><span>ES6+</span><span>DOM</span><span>Async/Await</span><span>Consumo de APIs</span></div></div>
+      <div class="panel skill"><div class="ext">.html</div><div class="name">HTML</div><div class="use">Estrutura das telas e formulários do sistema.</div>
+        <div class="chips"><span>HTML5 semântico</span><span>Acessibilidade</span><span>SEO básico</span></div></div>
+      <div class="panel skill"><div class="ext">.css</div><div class="name">CSS</div><div class="use">Layout responsivo e identidade visual das interfaces.</div>
+        <div class="chips"><span>Flexbox</span><span>Grid</span><span>Animações</span><span>Responsivo</span></div></div>
+      <div class="panel skill"><div class="ext">.infra</div><div class="name">Base em TI</div><div class="use">Vivência de suporte que ajuda a construir sistemas que resolvem problemas reais.</div>
+        <div class="chips"><span>Chamados N1/N2</span><span>Redes TCP/IP</span><span>Hardware</span><span>Segurança da informação</span></div></div>
+    </div>
+  </section>
 
-            <div class="timeline">
-                <article class="timeline-item">
-                    <div class="timeline-head">
-                        <h3>TCF Telecom</h3>
-                        <span>Auxiliar de Suporte Técnico | 2025</span>
-                    </div>
-                    <p>Atuei no atendimento direto aos clientes para diagnóstico e solução de problemas de conectividade, com suporte inicial em falhas de internet, configuração de modems e roteadores, testes de conexão e aplicação de correções básicas.</p>
-                    <ul class="chips">
-                        <li>Comunicação</li><li>Analítico</li><li>Chamados</li><li>Redes TCP/IP</li><li>Suporte remoto</li><li>Proatividade</li>
-                    </ul>
-                </article>
+  <section id="trajetoria">
+    <div class="sec-head">
+      <div class="tag">Trajetória</div>
+      <h2>Do suporte ao desenvolvimento</h2>
+    </div>
+    <div class="journey">
+      <div class="panel timeline">
+        <div class="job now">
+          <div class="dot"></div>
+          <div>
+            <div class="when">Atual</div>
+            <h3>Construtora Italiana</h3>
+            <div class="role">Desenvolvimento Full Stack</div>
+            <p>Desenvolvo o portal de chamados da empresa em PHP, MySQL e JavaScript, com controle patrimonial, SLA, vistorias de segurança e leitura de documentos por OCR.</p>
+          </div>
+        </div>
+        <div class="job">
+          <div class="dot"></div>
+          <div>
+            <div class="when">2025 – 2026</div>
+            <h3>CCM Indústria</h3>
+            <div class="role">Estagiário em TI</div>
+            <p>Suporte N1, manutenção da infraestrutura, instalação de sistemas e monitoramento de rede.</p>
+          </div>
+        </div>
+        <div class="job">
+          <div class="dot"></div>
+          <div>
+            <div class="when">2025</div>
+            <h3>TCF Telecom</h3>
+            <div class="role">Auxiliar de Suporte Técnico</div>
+            <p>Atendimento a clientes, diagnóstico de conectividade e configuração de modems e roteadores.</p>
+          </div>
+        </div>
+      </div>
+      <div class="panel edu">
+        <div>
+          <div class="tag" style="color: var(--amber);">Formação</div>
+          <h3 style="margin-top: 8px;">Sistemas de Informação</h3>
+          <p>Uniube · Universidade de Uberaba</p>
+        </div>
+        <div style="display: flex; gap: 28px; flex-wrap: wrap;">
+          <div><div class="big">4º</div><p>período atual</p></div>
+          <div><div class="big">08/28</div><p>previsão de conclusão</p></div>
+        </div>
+        <div class="course"><span>Front-end para iniciantes</span><span class="h">72h</span><span class="st s-ok">Concluído</span></div>
+        <div class="course"><span>JavaScript do básico ao avançado</span><span class="h">40h</span><span class="st s-ok">Concluído</span></div>
+        <div class="course"><span>PHP do básico ao avançado</span><span class="h">58h</span><span class="st s-warn">Cursando</span></div>
+      </div>
+    </div>
+  </section>
 
-                <article class="timeline-item">
-                    <div class="timeline-head">
-                        <h3>CCM Indústria</h3>
-                        <span>Estagiário em TI | 2025 - 2026</span>
-                    </div>
-                    <p>Prestei suporte técnico de primeiro nível, auxiliei na manutenção da infraestrutura tecnológica, configuração de hardware e software, instalação de sistemas operacionais, manutenção preventiva de computadores e monitoramento de rede.</p>
-                    <ul class="chips">
-                        <li>Segurança da informação</li><li>Analítico</li><li>N1</li><li>N2</li><li>Chamados</li><li>Suporte remoto</li><li>Hardware</li><li>Software</li>
-                    </ul>
-                </article>
+  <section id="contato">
+    <div class="panel contact">
+      <div class="tag">Contato</div>
+      <h2>Vamos construir<br>algo <span>juntos?</span></h2>
+      <p style="color: var(--muted); margin: 0; max-width: 56ch;">Estou aberto a oportunidades e projetos de desenvolvimento web. Me chame pelos canais abaixo.</p>
+      <div class="links">
+        <a class="btn" href="https://github.com/felipeDev991" target="_blank" rel="noopener">GitHub · felipeDev991</a>
+        <a class="btn ghost" href="https://www.linkedin.com/in/felipe-pereira-005b27161/" target="_blank" rel="noopener">LinkedIn</a>
+        <a class="btn ghost" href="Curriculo_Felipe%20Pereira%20Atualizado.pdf" download>Baixar currículo</a>
+      </div>
+    </div>
+  </section>
 
-                <article class="timeline-item atual">
-                    <div class="timeline-head">
-                        <h3>Construtora Italiana</h3>
-                        <span>Assistente de TI | Atual</span>
-                    </div>
-                    <p>Atuo no suporte aos usuários, manutenção de computadores, notebooks e monitores, gerenciamento de chamados e apoio na infraestrutura. Também realizo ordens de compra e entrada de documentos (boletos e notas fiscais) no sistema.</p>
-                    <ul class="chips">
-                        <li>Impressoras</li><li>Ordens de compra</li><li>Entrada de documentos</li><li>Comunicação</li><li>Analítico</li><li>Chamados</li><li>Hardware</li><li>Software</li><li>Redes TCP/IP</li><li>Proatividade</li><li>N1</li><li>N2</li>
-                    </ul>
-                </article>
-            </div>
-        </section>
+  <footer>
+    <span>© 2026 Felipe Gabriel</span>
+    <span>PHP no back-end, WebGL na tela</span>
+  </footer>
+</div>
 
-        <section class="secao" id="formacao">
-            <div class="secao-header">
-                <p>Evolução</p>
-                <h2>Formação e cursos</h2>
-            </div>
-            <div class="formacao-grid">
-                <article class="form-card principal">
-                    <h3>Bacharelado</h3>
-                    <p><strong>Curso:</strong> Sistemas de Informação (SI)</p>
-                    <p><strong>Universidade:</strong> Uniube - Universidade de Uberaba</p>
-                    <p><strong>Período atual:</strong> 4º</p>
-                    <p><strong>Previsão de conclusão:</strong> Agosto/2028</p>
-                </article>
-                <article class="form-card">
-                    <h3>Cursos complementares</h3>
-                    <ul>
-                        <li>Front-end para iniciantes - 72h - Concluído</li>
-                        <li>JavaScript do básico ao avançado - 40h - Concluído</li>
-                        <li>PHP do básico ao avançado - 58h - Cursando</li>
-                    </ul>
-                </article>
-            </div>
-        </section>
-    </main>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+/* ---------- SLA ticket demo (example data) ---------- */
+(function () {
+  const tickets = [
+    { id: "#1042", t: "Impressora do financeiro sem conexão", total: 240, left: 182 },
+    { id: "#1043", t: "Troca de monitor · patrimônio 0187", total: 480, left: 150 },
+    { id: "#1044", t: "Vistoria de extintores · bloco B", total: 120, left: 22 },
+    { id: "#1045", t: "Acesso ao sistema para novo colaborador", total: 60, left: 41 }
+  ];
+  const list = document.getElementById("ticketList");
+  function fmt(m) { const h = Math.floor(m / 60), mm = Math.floor(m % 60); return (h ? h + "h " : "") + String(mm).padStart(2, "0") + "min"; }
+  function render() {
+    list.innerHTML = tickets.map(k => {
+      const pct = Math.max(0, k.left / k.total * 100);
+      const s = pct > 50 ? "ok" : pct > 20 ? "warn" : "crit";
+      return `<div class="ticket"><span class="id">${k.id}</span><span class="t">${k.t}</span>
+        <span class="left s-${s}">${k.left > 0 ? fmt(k.left) : "estourado"}</span>
+        <span class="bar"><i class="b-${s}" style="width:${pct}%"></i></span></div>`;
+    }).join("");
+  }
+  render();
+  setInterval(() => { tickets.forEach(k => { k.left -= 0.5; if (k.left < -5) k.left = k.total; }); render(); }, 1000);
+})();
 
-    <footer class="footer">
-        <p>Felipe Pereira © 2026</p>
-    </footer>
+/* ---------- 3D particle scene ---------- */
+(function () {
+  if (typeof THREE === "undefined") return;
+  const canvas = document.getElementById("scene");
+  let renderer;
+  try { renderer = new THREE.WebGLRenderer({ canvas, antialias: true }); } catch (e) { return; }
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  renderer.setPixelRatio(Math.min(devicePixelRatio, 2));
+  renderer.setClearColor(0x060a14, 1);
+
+  const scene = new THREE.Scene();
+  scene.fog = new THREE.FogExp2(0x060a14, 0.07);
+  const camera = new THREE.PerspectiveCamera(55, 1, 0.1, 100);
+  camera.position.set(0, 0, 7);
+
+  const small = innerWidth < 600;
+  const N = small ? 2200 : 4200;
+
+  // Shape 1: sphere (fibonacci)
+  function sphere() {
+    const a = new Float32Array(N * 3), g = Math.PI * (3 - Math.sqrt(5));
+    for (let i = 0; i < N; i++) {
+      const y = 1 - (i / (N - 1)) * 2, r = Math.sqrt(1 - y * y), th = g * i, R = 2.3 + (Math.random() - 0.5) * 0.08;
+      a[i*3] = Math.cos(th) * r * R; a[i*3+1] = y * R; a[i*3+2] = Math.sin(th) * r * R;
+    }
+    return a;
+  }
+  // Shape 2: OCR pages, text rows broken into chunks
+  function pages() {
+    const a = new Float32Array(N * 3), P = 4, W = 1.5, H = 2.1;
+    for (let i = 0; i < N; i++) {
+      const p = i % P, cx = (p - (P - 1) / 2) * 1.85, cz = -Math.abs(p - 1.5) * 0.6;
+      let x, y;
+      if (Math.random() < 0.22) { // page border
+        const t = Math.random() * 2 * (W + H);
+        if (t < W) { x = t - W/2; y = H/2; } else if (t < W + H) { x = W/2; y = H/2 - (t - W); }
+        else if (t < 2*W + H) { x = W/2 - (t - W - H); y = -H/2; } else { x = -W/2; y = -H/2 + (t - 2*W - H); }
+      } else { // text rows split into 3 chunks with gaps
+        const row = Math.floor(Math.random() * 12); y = H/2 - 0.25 - row * 0.15;
+        const seg = Math.floor(Math.random() * 3), u = seg + Math.random() * 0.8; // 0..2.8
+        x = -W/2 + 0.15 + (u / 2.8) * (W - 0.3);
+      }
+      a[i*3] = cx + x; a[i*3+1] = y; a[i*3+2] = cz + (Math.random() - 0.5) * 0.04;
+    }
+    return a;
+  }
+  // Shape 3: SLA dial with ticks and a hand
+  function dial() {
+    const a = new Float32Array(N * 3);
+    for (let i = 0; i < N; i++) {
+      let th, r;
+      if (i % 5 === 0) { th = Math.round(Math.random() * 59) / 60 * Math.PI * 2; r = 2.55 + Math.random() * 0.3; }
+      else if (i % 7 === 0) { th = Math.PI / 2 - Math.random() * 1.2; r = Math.random() * 1.9; }
+      else { th = Math.random() * Math.PI * 2; r = 2.25 + (Math.random() - 0.5) * 0.18; }
+      a[i*3] = Math.cos(th) * r; a[i*3+1] = Math.sin(th) * r; a[i*3+2] = (Math.random() - 0.5) * 0.15;
+    }
+    return a;
+  }
+  const shapes = [sphere(), pages(), dial()];
+
+  const geo = new THREE.BufferGeometry();
+  const pos = new Float32Array(shapes[0]);
+  const col = new Float32Array(N * 3);
+  const c1 = new THREE.Color(0x5ee6ff), c2 = new THREE.Color(0xff9a4d), tmp = new THREE.Color();
+  for (let i = 0; i < N; i++) {
+    tmp.copy(c1).lerp(c2, Math.random() < 0.18 ? 0.9 : Math.random() * 0.2);
+    col[i*3] = tmp.r; col[i*3+1] = tmp.g; col[i*3+2] = tmp.b;
+  }
+  geo.setAttribute("position", new THREE.BufferAttribute(pos, 3));
+  geo.setAttribute("color", new THREE.BufferAttribute(col, 3));
+
+  const spr = document.createElement("canvas"); spr.width = spr.height = 64;
+  const sx = spr.getContext("2d"), gr = sx.createRadialGradient(32, 32, 0, 32, 32, 32);
+  gr.addColorStop(0, "rgba(255,255,255,1)"); gr.addColorStop(0.3, "rgba(255,255,255,0.6)"); gr.addColorStop(1, "rgba(255,255,255,0)");
+  sx.fillStyle = gr; sx.fillRect(0, 0, 64, 64);
+
+  const mat = new THREE.PointsMaterial({ size: small ? 0.06 : 0.05, map: new THREE.CanvasTexture(spr), vertexColors: true,
+    transparent: true, depthWrite: false, blending: THREE.AdditiveBlending });
+  const points = new THREE.Points(geo, mat);
+  const group = new THREE.Group(); group.add(points); scene.add(group);
+
+  const core = new THREE.Mesh(new THREE.IcosahedronGeometry(1.1, 1),
+    new THREE.MeshBasicMaterial({ color: 0x5ee6ff, wireframe: true, transparent: true, opacity: 0.18 }));
+  scene.add(core);
+
+  const dg = new THREE.BufferGeometry(), dp = new Float32Array(600 * 3);
+  for (let i = 0; i < dp.length; i++) dp[i] = (Math.random() - 0.5) * 30;
+  dg.setAttribute("position", new THREE.BufferAttribute(dp, 3));
+  scene.add(new THREE.Points(dg, new THREE.PointsMaterial({ size: 0.03, color: 0x8b9ab3, transparent: true, opacity: 0.5 })));
+
+  function resize() {
+    const w = innerWidth, h = innerHeight;
+    renderer.setSize(w, h, false); camera.aspect = w / h; camera.updateProjectionMatrix();
+    const offX = w > 900 ? 2.2 : 0; group.position.x = offX; core.position.x = offX;
+    group.scale.setScalar(w > 900 ? 1 : 0.75);
+  }
+  addEventListener("resize", resize); resize();
+
+  let mx = 0, my = 0;
+  addEventListener("pointermove", e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; });
+
+  const ease = t => t * t * (3 - 2 * t);
+  let cur = 0;
+  const clock = new THREE.Clock();
+  function frame() {
+    const t = clock.getElapsedTime();
+    const max = document.documentElement.scrollHeight - innerHeight;
+    const target = max > 0 ? Math.min(scrollY / max, 1) * 2 : 0;
+    cur += (target - cur) * 0.06;
+    const k = Math.min(Math.floor(cur), 1), f = ease(Math.min(cur - k, 1));
+    const A = shapes[k], B = shapes[k + 1];
+    for (let i = 0; i < N * 3; i++) pos[i] = A[i] + (B[i] - A[i]) * f;
+    geo.attributes.position.needsUpdate = true;
+
+    const spin = reduce ? 0 : t * 0.12;
+    const flat = Math.min(cur, 1);
+    group.rotation.y = spin * (1 - flat) + mx * 0.4;
+    group.rotation.x = my * 0.25;
+    core.rotation.x = reduce ? 0 : t * 0.2; core.rotation.y = reduce ? 0 : t * 0.3;
+    core.material.opacity = 0.18 * (1 - flat * 0.7);
+    camera.position.x += (mx * 0.6 - camera.position.x) * 0.05;
+    camera.position.y += (-my * 0.4 - camera.position.y) * 0.05;
+    camera.lookAt(0, 0, 0);
+    renderer.render(scene, camera);
+    requestAnimationFrame(frame);
+  }
+  frame();
+})();
+</script>
 </body>
 </html>
